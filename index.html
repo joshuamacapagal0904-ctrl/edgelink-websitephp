@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>EDGELINK Dashboard</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      display: flex;
+      height: 100vh;
+      background: #f4f6f9;
+    }
+
+    
+    .sidebar {
+      width: 220px;
+      background: #1f2937;
+      color: white;
+      display: flex;
+      flex-direction: column;
+      transition: width 0.3s;
+      overflow: hidden;
+    }
+
+    .sidebar.collapsed {
+      width: 60px;
+    }
+
+    .sidebar:hover {
+      width: 220px;
+    }
+
+    .sidebar h2 {
+      text-align: center;
+      padding: 20px 0;
+      font-size: 18px;
+      background: #111827;
+      margin-bottom: 10px;
+    }
+
+    .sidebar ul {
+      list-style: none;
+    }
+
+    .sidebar ul li {
+      padding: 15px 20px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      transition: background 0.3s;
+    }
+
+    .sidebar ul li:hover {
+      background: #374151;
+    }
+
+    .sidebar ul li i {
+      margin-right: 10px;
+      font-size: 18px;
+    }
+
+   
+    .main {
+      flex: 1;
+      padding: 20px;
+      overflow-y: auto;
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: white;
+      padding: 10px 20px;
+      border-radius: 10px;
+      margin-bottom: 20px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+
+    .overview {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: white;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+      text-align: center;
+    }
+
+    .card h3 {
+      font-size: 18px;
+      margin-bottom: 10px;
+      color: #555;
+    }
+
+    .card p {
+      font-size: 24px;
+      font-weight: bold;
+      color: #111;
+    }
+
+    .actions {
+      margin-top: 20px;
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .actions a {
+      text-decoration: none;
+    }
+
+    .actions button {
+      padding: 10px 15px;
+      border: none;
+      border-radius: 8px;
+      background: #2563eb;
+      color: white;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    .actions button:hover {
+      background: #1d4ed8;
+    }
+
+    .recent {
+      margin-top: 30px;
+    }
+
+    .recent h2 {
+      margin-bottom: 15px;
+    }
+
+    .recent-item {
+      background: white;
+      padding: 15px;
+      border-radius: 8px;
+      margin-bottom: 10px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+  </style>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+  <div class="sidebar collapsed">
+    <h2>EDGELINK</h2>
+    <ul>
+      <li><i class="fas fa-home"></i> <span>Dashboard</span></li>
+      <li><i class="fas fa-poll"></i> <span>Live Polls</span></li>
+      <li><i class="fas fa-cloud"></i> <span>Word Clouds</span></li>
+      <li><i class="fas fa-question-circle"></i> <span>Q&A</span></li>
+      <li><i class="fas fa-file-alt"></i> <span>Forms</span></li>
+      <li><i class="fas fa-comment"></i> <span>Feedback</span></li>
+ 
+    </ul>
+  </div>
+
+  <div class="main">
+    <div class="topbar">
+      <h1>Dashboard</h1>
+      <div>
+        <i class="fas fa-bell"></i>
+        <i class="fas fa-user-circle"></i>
+      </div>
+    </div>
+
+    <div class="overview">
+      <div class="card">
+        <h3>Total Participants</h3>
+        <p>254</p>
+      </div>
+      <div class="card">
+        <h3>Polls Created</h3>
+        <p>12</p>
+      </div>
+      <div class="card">
+        <h3>Responses</h3>
+        <p>132</p>
+      </div>
+      <div class="card">
+        <h3>Certificates</h3>
+        <p>8</p>
+      </div>
+    </div>
+
+    <div class="actions">
+      <a href="poll.html"><button>Create Poll</button></a>
+      <a href="wordcloud.html"><button>Create Word Cloud</button></a>
+      <a href="qa.html"><button>Start Q&A</button></a>
+      <a href="form.html"><button>Build Form</button></a>
+    </div>
+
+    <div class="recent">
+      <h2>Recent Activity</h2>
+      <div class="recent-item">Most Active Poll · 98 Responses</div>
+      <div class="recent-item">Question: What features would you like to see added?</div>
+      <div class="recent-item">Feedback Summary · 45 Responses</div>
+      <div class="recent-item">Employee Training · 45 Responses</div>
+    </div>
+  </div>
+</body>
+</html>
